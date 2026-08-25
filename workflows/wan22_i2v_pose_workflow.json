@@ -1,0 +1,84 @@
+{
+  "_comment": "ComfyUI API-format workflow graph for Wan2.2 I2V pose generation. Node IDs are placeholders wired for the WanVideoWrapper custom node set. This is submitted via ComfyUI's /prompt API with 'prompt', 'pose_reference_image', and 'lora_name' substituted per job by worker/comfy_client.py.",
+  "3": {
+    "class_type": "WanVideoModelLoader",
+    "inputs": {
+      "model_name": "wan2.2_i2v_a14b.safetensors",
+      "precision": "fp16"
+    }
+  },
+  "4": {
+    "class_type": "WanVideoVAELoader",
+    "inputs": {
+      "vae_name": "wan2.2_vae.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "WanVideoTextEncoderLoader",
+    "inputs": {
+      "encoder_name": "umt5_xxl_text_encoder.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "WanVideoLoraLoader",
+    "inputs": {
+      "model": ["3", 0],
+      "lora_name": "__DIGITAL_MODEL_LORA__",
+      "strength": 0.85
+    }
+  },
+  "7": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "__POSE_REFERENCE_IMAGE__"
+    }
+  },
+  "8": {
+    "class_type": "WanVideoTextEncode",
+    "inputs": {
+      "text_encoder": ["5", 0],
+      "prompt": "__PROMPT__",
+      "negative_prompt": "blurry, distorted anatomy, extra limbs, low quality, watermark"
+    }
+  },
+  "9": {
+    "class_type": "WanVideoI2VConditioning",
+    "inputs": {
+      "model": ["6", 0],
+      "reference_image": ["7", 0],
+      "text_embeds": ["8", 0],
+      "num_frames": "__NUM_FRAMES__",
+      "fps": 24,
+      "width": 720,
+      "height": 1280,
+      "denoise_strength": "__DENOISE_STRENGTH__"
+    }
+  },
+  "10": {
+    "class_type": "WanVideoSampler",
+    "inputs": {
+      "model": ["6", 0],
+      "conditioning": ["9", 0],
+      "seed": "__SEED__",
+      "steps": 30,
+      "cfg": 6.0,
+      "scheduler": "unipc"
+    }
+  },
+  "11": {
+    "class_type": "WanVideoVAEDecode",
+    "inputs": {
+      "samples": ["10", 0],
+      "vae": ["4", 0]
+    }
+  },
+  "12": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": ["11", 0],
+      "frame_rate": 24,
+      "filename_prefix": "generation_job",
+      "format": "video/h264-mp4"
+    }
+  }
+}
