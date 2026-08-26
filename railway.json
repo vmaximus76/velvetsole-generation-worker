@@ -1,7 +1,6 @@
 {
   "$schema": "https://railway.app/railway.schema.json",
   "build": {
-    "dockerfilePath": "bridge/Dockerfile",
-    "buildContext": "bridge"
+    "dockerfilePath": "bridge/Dockerfile"
   }
 }
