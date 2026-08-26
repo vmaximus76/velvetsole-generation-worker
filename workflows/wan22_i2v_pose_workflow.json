@@ -3,20 +3,20 @@
   "3": {
     "class_type": "WanVideoModelLoader",
     "inputs": {
-      "model_name": "wan2.2_i2v_a14b.safetensors",
+      "model_name": "Wan2.2-I2V-A14B",
       "precision": "fp16"
     }
   },
   "4": {
     "class_type": "WanVideoVAELoader",
     "inputs": {
-      "vae_name": "wan2.2_vae.safetensors"
+      "vae_name": "Wan2.1_VAE.pth"
     }
   },
   "5": {
     "class_type": "WanVideoTextEncoderLoader",
     "inputs": {
-      "encoder_name": "umt5_xxl_text_encoder.safetensors"
+      "encoder_name": "models_t5_umt5-xxl-enc-bf16.pth"
     }
   },
   "6": {
